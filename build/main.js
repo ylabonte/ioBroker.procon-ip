@@ -170,7 +170,7 @@ class ProconIp extends import_adapter_core.Adapter {
             bootstrapped: this._bootstrapped,
             forced: forceObjStateUpdate >= 0,
             hasPrevious: !!previous,
-            previousValue: previous == null ? void 0 : previous.value,
+            previousValue: previous?.value,
             currentValue: obj.value
           })) {
             if (previous && previous.label != obj.label) {
@@ -284,10 +284,9 @@ class ProconIp extends import_adapter_core.Adapter {
   }
   // Is called when adapter shuts down - callback has to be called under any circumstances!
   onUnload(callback) {
-    var _a;
     try {
       this.clearDmxPoll();
-      (_a = this._getStateService) == null ? void 0 : _a.stop();
+      this._getStateService?.stop();
       this.setStateChangedAsync("info.connection", false, true).catch(() => {
       });
     } catch (e) {

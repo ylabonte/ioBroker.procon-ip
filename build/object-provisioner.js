@@ -56,9 +56,8 @@ class ObjectProvisioner {
    * @param definition the object type, full `common`, and native payload.
    */
   async provision(id, definition) {
-    var _a;
     const existing = await this.deps.getObject(id);
-    if (existing && ((_a = existing.native) == null ? void 0 : _a.objectSchemaVersion) === OBJECT_SCHEMA_VERSION) {
+    if (existing && existing.native?.objectSchemaVersion === OBJECT_SCHEMA_VERSION) {
       return;
     }
     const common = existing ? structuralCommon(definition.common) : definition.common;
