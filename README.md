@@ -155,4 +155,4 @@ If you want to support this adapter or say thank you, you can:
 
 The MIT License (MIT) — see [LICENSE](LICENSE) for the full license text.
 
-Copyright (c) 2019-2026 Yannic Labonte <yannic.labonte@gmail.com>
+Copyright (c) 2019-2027 Yannic Labonte <yannic.labonte@gmail.com>
